@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "loop-contact-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-28",
+	"observability": {
+		"enabled": true,
+	},
+	// Local development origin from LOOP backend FRONTEND_URL, plus the public URL
+	// configured in LOOP src/lib/constants.ts. Add the real Vercel hostname here if it differs.
+	"vars": {
+		"ALLOWED_ORIGINS": "http://localhost:3000,https://loop-kappa-puce.vercel.app",
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "CONTACT_LIMITER",
+				"class_name": "ContactRateLimiter",
+			},
+		],
+	},
+	"migrations": [
+		{
+			"tag": "v1-contact-limiter",
+			"new_sqlite_classes": ["ContactRateLimiter"],
+		},
+	],
+}
